@@ -6,7 +6,7 @@
     <title>University of Hull - Academic Structure</title>
 
     <style>
-        /* Global reset for iframe stability */
+        /* Global box-sizing ensures padding doesn't break layout width */
         * {
             box-sizing: border-box;
         }
@@ -15,67 +15,68 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.4;
             color: #333;
-            padding: 15px; /* Reduced padding for mobile */
-            margin: 0 auto;
-            max-width: 900px;
+            padding: 15px;
             background-color: #fff;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
         /* --- Search Box Styles --- */
         .search-container {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             padding: 15px;
-            background-color: #f8f8f8; /* Solid background to prevent overlap transparency */
-            border: 1px solid #ddd;
+            background-color: #ffffff; /* Solid background to prevent overlap transparency */
+            border: 1px solid #ccc;
             border-radius: 8px;
-            /* Sticky can be buggy in some iframes; if overlap persists, change to 'relative' */
-            position: sticky; 
+            position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
         }
 
         .search-box {
             width: 100%;
             padding: 12px;
-            font-size: 16px; /* 16px prevents iOS zoom-on-focus */
+            font-size: 16px; /* 16px prevents iOS auto-zoom on focus */
             border: 1px solid #ccc;
             border-radius: 5px;
+            box-sizing: border-box;
         }
 
         .results-counter {
-            margin-top: 8px;
+            margin-top: 10px;
+            font-style: italic;
+            color: #555;
             font-size: 0.9em;
-            color: #666;
             min-height: 1.2em;
         }
 
         /* --- Accordion Styles --- */
         details {
-            border: 1px solid #eee;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            background-color: #fdfdfd;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            background-color: #f9f9f9;
         }
 
-        /* REDUCED INDENTATION FOR MOBILE */
+        /* MOBILE FIX: Reduce horizontal indentation so text isn't squished */
         details details {
-            margin-left: 12px; /* Smaller indent to save horizontal space */
+            margin-left: 12px; 
             margin-top: 8px;
             background-color: #fff;
         }
 
         summary {
-            font-weight: 600;
-            font-size: 1.05em;
-            padding: 12px 10px 12px 35px;
-            cursor: pointer;
-            position: relative;
+            font-weight: bold;
+            font-size: 1.1em;
             list-style: none;
+            position: relative;
+            padding: 12px 10px 12px 35px;
             display: block;
-            /* Fixes text wrapping in narrow iframes */
-            white-space: normal; 
-            overflow-wrap: break-word;
+            cursor: pointer;
+            /* MOBILE FIX: Allow text to wrap to new lines */
+            white-space: normal;
+            word-wrap: break-word;
             user-select: none;
         }
 
@@ -83,13 +84,14 @@
             display: none;
         }
 
-        /* Custom Arrow Icon */
         summary::before {
-            content: "▶";
+            content: "►";
             position: absolute;
             left: 12px;
             font-size: 0.8em;
-            transition: transform 0.2s;
+            top: 15px;
+            transform: rotate(0deg);
+            transition: transform 0.2s ease;
             color: #666;
         }
 
@@ -98,22 +100,20 @@
         }
 
         .accordion-content {
-            padding: 0 10px 10px 12px;
-            border-top: 1px solid #f0f0f0;
+            padding: 0 10px 10px 35px;
         }
 
         .accordion-content p {
-            margin: 10px 0;
-            font-size: 0.95em;
+            margin: 5px 0;
         }
 
-        /* Desktop specific adjustments */
+        /* Desktop specific: Increase indentation where space allows */
         @media (min-width: 600px) {
             details details {
                 margin-left: 25px;
             }
             body {
-                padding: 25px;
+                padding: 20px;
             }
         }
     </style>
@@ -128,7 +128,8 @@
     </div>
     
     <div id="accordion-container">
-        <!-- Faculty of Arts, Social Sciences and Education -->
+        
+        <!-- 1. Faculty of Arts, Social Sciences and Education -->
         <details>
             <summary>Faculty of Arts, Social Sciences and Education</summary>
             <div class="accordion-content">
@@ -144,12 +145,170 @@
                         <details><summary>Screen</summary><div class="accordion-content"><p>Details for the Screen course area.</p></div></details>
                     </div>
                 </details>
-                <!-- Other schools here... -->
+                <details>
+                    <summary>School of Criminology, Politics and Law</summary>
+                    <div class="accordion-content">
+                        <details><summary>Criminology</summary><div class="accordion-content"><p>Details for the Criminology course area.</p></div></details>
+                        <details><summary>Law</summary><div class="accordion-content"><p>Details for the Law course area.</p></div></details>
+                        <details><summary>Policing</summary><div class="accordion-content"><p>Details for the Policing course area.</p></div></details>
+                        <details><summary>Politics and Philosophy</summary><div class="accordion-content"><p>Details for the Politics and Philosophy course area.</p></div></details>
+                        <details><summary>Sociology</summary><div class="accordion-content"><p>Details for the Sociology course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>School of Education</summary>
+                    <div class="accordion-content">
+                        <details><summary>Education Studies</summary><div class="accordion-content"><p>Details for the Education Studies course area.</p></div></details>
+                        <details><summary>Teacher Education</summary><div class="accordion-content"><p>Details for the Teacher Education course area.</p></div></details>
+                        <details><summary>TESOL</summary><div class="accordion-content"><p>Details for the TESOL course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>Wilberforce Institute</summary>
+                    <div class="accordion-content"><p>Content for the Wilberforce Institute.</p></div>
+                </details>
             </div>
         </details>
 
-        <!-- Repeat for other faculties as in your original code -->
+        <!-- 2. Faculty of Health Sciences -->
+        <details>
+            <summary>Faculty of Health Sciences</summary>
+            <div class="accordion-content">
+                <details>
+                    <summary>School of Health Care</summary>
+                    <div class="accordion-content">
+                        <details><summary>Advanced Practice</summary><div class="accordion-content"><p>Details for the Advanced Practice course area.</p></div></details>
+                        <details><summary>Institute for Clinical and Applied Health Research (Nursing)</summary><div class="accordion-content"><p>Details for this research institute area.</p></div></details>
+                        <details><summary>Mental Health and Learning Disabilities Nursing</summary><div class="accordion-content"><p>Details for the Mental Health and Learning Disabilities Nursing course area.</p></div></details>
+                        <details><summary>Nursing and Midwifery</summary><div class="accordion-content"><p>Details for the Nursing and Midwifery course area.</p></div></details>
+                        <details><summary>Paramedic Science</summary><div class="accordion-content"><p>Details for the Paramedic Science course area.</p></div></details>
+                        <details><summary>Perioperative Care</summary><div class="accordion-content"><p>Details for the Perioperative Care course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>School of Psychology and Social Work</summary>
+                    <div class="accordion-content">
+                        <details><summary>Clinical Psychology</summary><div class="accordion-content"><p>Details for the Clinical Psychology course area.</p></div></details>
+                        <details><summary>Cognitive Behavioural Therapy</summary><div class="accordion-content"><p>Details for the Cognitive Behavioural Therapy course area.</p></div></details>
+                        <details><summary>Psychology</summary><div class="accordion-content"><p>Details for the Psychology course area.</p></div></details>
+                        <details><summary>Social Work</summary><div class="accordion-content"><p>Details for the Social Work course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>School of Sport, Exercise and Rehabilitation Sciences</summary>
+                    <div class="accordion-content">
+                        <details><summary>Nutrition and Dietetics</summary><div class="accordion-content"><p>Details for the Nutrition and Dietetics course area.</p></div></details>
+                        <details><summary>Physiotherapy</summary><div class="accordion-content"><p>Details for the Physiotherapy course area.</p></div></details>
+                        <details><summary>Sport Health and Exercise Science (SHES)</summary><div class="accordion-content"><p>Details for the SHES course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>Hull York Medical School</summary>
+                    <div class="accordion-content">
+                        <details><summary>Hull York Medical School</summary><div class="accordion-content"><p>Details for the Hull York Medical School course area.</p></div></details>
+                        <details><summary>Institute for Clinical and Applied Health Research (HYMS)</summary><div class="accordion-content"><p>Details for this research institute area.</p></div></details>
+                    </div>
+                </details>
+            </div>
+        </details>
 
+        <!-- 3. Faculty of Science and Engineering -->
+        <details>
+            <summary>Faculty of Science and Engineering</summary>
+            <div class="accordion-content">
+                <details>
+                    <summary>School of Digital and Physical Sciences</summary>
+                    <div class="accordion-content">
+                        <details><summary>Computer Science & Related Programmes</summary><div class="accordion-content"><p>Includes Artificial Intelligence, Computer Science, Games Programming, Robotics and AI, and Software Engineering.</p></div></details>
+                        <details><summary>Data Science AI and Modelling Centre (DAIM)</summary><div class="accordion-content"><p>Content for the Data Science AI and Modelling Centre.</p></div></details>
+                        <details><summary>Mathematics</summary><div class="accordion-content"><p>Details for the Mathematics course area.</p></div></details>
+                        <details><summary>Physics</summary><div class="accordion-content"><p>Details for the Physics course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>School of Engineering and Technology</summary>
+                    <div class="accordion-content">
+                        <details><summary>Mechanical Engineering</summary><div class="accordion-content"><p>Details for the Mechanical Engineering course area.</p></div></details>
+                        <details><summary>Chemical Engineering</summary><div class="accordion-content"><p>Details for the Chemical Engineering course area.</p></div></details>
+                        <details><summary>Medical Engineering</summary><div class="accordion-content"><p>Details for the Medical Engineering course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>School of Environmental and Life Sciences</summary>
+                    <div class="accordion-content">
+                        <details><summary>Biology, Biochemistry and Zoology</summary><div class="accordion-content"><p>Details for the Biology, Biochemistry and Zoology course area.</p></div></details>
+                        <details><summary>Geography and Environment</summary><div class="accordion-content"><p>Details for the Geography and Environment course area.</p></div></details>
+                        <details><summary>Geology</summary><div class="accordion-content"><p>Details for the Geology course area.</p></div></details>
+                        <details><summary>Marine Science</summary><div class="accordion-content"><p>Details for the Marine Science course area.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>EEI (Postgraduate Taught)</summary>
+                    <div class="accordion-content">
+                        <details><summary>Aura Centre for Doctoral Training</summary><div class="accordion-content"><p>Details for this section.</p></div></details>
+                        <details><summary>MSc in Advanced Energy Technologies</summary><div class="accordion-content"><p>Details for this section.</p></div></details>
+                        <details><summary>MSc in Flood Risk Management</summary><div class="accordion-content"><p>Details for this section.</p></div></details>
+                        <details><summary>MSc in Renewable Energy</summary><div class="accordion-content"><p>Details for this section.</p></div></details>
+                    </div>
+                </details>
+            </div>
+        </details>
+
+        <!-- 4. Hull University Business School -->
+        <details>
+            <summary>Hull University Business School</summary>
+            <div class="accordion-content">
+                <details>
+                    <summary>Business and Management Courses</summary>
+                    <div class="accordion-content">
+                        <details><summary>Accounting, Finance and Economics</summary><div class="accordion-content"><p>Details for the Accounting, Finance and Economics course area.</p></div></details>
+                        <details><summary>Business Management and Marketing</summary><div class="accordion-content"><p>Details for the Business Management and Marketing course area.</p></div></details>
+                    </div>
+                </details>
+            </div>
+        </details>
+
+        <!-- 5. PGR (Postgraduate Research) -->
+        <details>
+            <summary>PGR (Postgraduate Research)</summary>
+            <div class="accordion-content">
+                <details>
+                    <summary>Energy and Environment Institute (PGR Programmes)</summary>
+                    <div class="accordion-content">
+                        <details><summary>Aura Centre for Doctoral Training PGDip</summary><div class="accordion-content"><p>Content for this section.</p></div></details>
+                        <details><summary>Centre for Water Cultures</summary><div class="accordion-content"><p>Content for this section.</p></div></details>
+                        <details><summary>Continuing Students</summary><div class="accordion-content"><p>Content for this section.</p></div></details>
+                        <details><summary>Nerc Panorama DTP</summary><div class="accordion-content"><p>Content for this section.</p></div></details>
+                        <details><summary>Olympus Cluster</summary><div class="accordion-content"><p>Content for this section.</p></div></details>
+                    </div>
+                </details>
+                <details>
+                    <summary>Postgraduate Research - The Doctoral College</summary>
+                    <div class="accordion-content">
+                        <p>This section contains information on university-wide postgraduate research opportunities managed by The Doctoral College.</p>
+                    </div>
+                </details>
+            </div>
+        </details>
+        
+        <!-- 6. Foundation Year -->
+        <details>
+            <summary>Foundation Year</summary>
+            <div class="accordion-content">
+                <details><summary>Foundation Year (Arts, Social Sciences and Education)</summary><div class="accordion-content"><p>Foundation Year information for the new Faculty of Arts, Social Sciences and Education.</p></div></details>
+                <details><summary>Foundation Year (Health Sciences)</summary><div class="accordion-content"><p>Foundation Year information for the Faculty of Health Sciences.</p></div></details>
+                <details><summary>Foundation Year (Science and Engineering)</summary><div class="accordion-content"><p>Foundation Year information for the Faculty of Science and Engineering.</p></div></details>
+                <details><summary>Foundation Year (Hull University Business School)</summary><div class="accordion-content"><p>Foundation Year information for entry into the Hull University Business School.</p></div></details>
+            </div>
+        </details>
+
+        <!-- 7. Student Start -->
+        <details>
+            <summary>Student Start</summary>
+            <div class="accordion-content">
+                <p>Content related to Student Start.</p>
+            </div>
+        </details>
     </div>
 
     <script>
@@ -165,23 +324,31 @@
                 const query = searchInput.value.trim().toLowerCase();
 
                 if (query.length === 0) {
-                    allDetails.forEach(d => { d.style.display = ''; d.open = false; });
+                    allDetails.forEach(details => {
+                        details.style.display = ''; 
+                        details.open = false;      
+                    });
                     resultsCounter.textContent = '';
                     return;
                 }
 
-                allDetails.forEach(d => { d.style.display = 'none'; d.open = false; });
-
-                const matches = allDetails.filter(details => {
-                    const text = details.querySelector('summary').textContent.toLowerCase();
-                    return text.includes(query);
+                allDetails.forEach(details => {
+                    details.style.display = 'none';
+                    details.open = false;
                 });
 
-                matches.forEach(match => {
+                const directMatches = allDetails.filter(details => {
+                    const summaryText = details.querySelector(':scope > summary')?.textContent.toLowerCase() || '';
+                    const contentParagraphs = Array.from(details.querySelectorAll(':scope > .accordion-content > p')).map(p => p.textContent.toLowerCase()).join(' ');
+                    const elementText = summaryText + ' ' + contentParagraphs;
+                    return elementText.includes(query);
+                });
+
+                directMatches.forEach(match => {
                     match.style.display = '';
-                    // Show children
-                    match.querySelectorAll('details').forEach(c => c.style.display = '');
-                    // Show and open parents
+                    match.querySelectorAll('details').forEach(child => {
+                        child.style.display = '';
+                    });
                     let parent = match.parentElement.closest('details');
                     while (parent) {
                         parent.style.display = '';
@@ -189,9 +356,14 @@
                         parent = parent.parentElement.closest('details');
                     }
                 });
-
-                const visibleCount = topLevelDetails.filter(d => d.style.display !== 'none').length;
-                resultsCounter.textContent = visibleCount > 0 ? `Found in ${visibleCount} categories.` : 'No results found.';
+                
+                const visibleTopLevelCount = topLevelDetails.filter(d => d.style.display !== 'none').length;
+                if (visibleTopLevelCount > 0) {
+                    const categoryText = visibleTopLevelCount === 1 ? 'category' : 'categories';
+                    resultsCounter.textContent = `Showing ${visibleTopLevelCount} relevant main ${categoryText}.`;
+                } else {
+                    resultsCounter.textContent = 'No results found.';
+                }
             }
 
             searchInput.addEventListener('input', handleSearch);
