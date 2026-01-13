@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Hull - Academic Structure</title>
+
+    <style>
+        /* Global reset for iframe stability */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.4;
+            color: #333;
+            padding: 15px; /* Reduced padding for mobile */
+            margin: 0 auto;
+            max-width: 900px;
+            background-color: #fff;
+        }
+
+        /* --- Search Box Styles --- */
+        .search-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f8f8f8; /* Solid background to prevent overlap transparency */
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            /* Sticky can be buggy in some iframes; if overlap persists, change to 'relative' */
+            position: sticky; 
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px; /* 16px prevents iOS zoom-on-focus */
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .results-counter {
+            margin-top: 8px;
+            font-size: 0.9em;
+            color: #666;
+            min-height: 1.2em;
+        }
+
+        /* --- Accordion Styles --- */
+        details {
+            border: 1px solid #eee;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            background-color: #fdfdfd;
+        }
+
+        /* REDUCED INDENTATION FOR MOBILE */
+        details details {
+            margin-left: 12px; /* Smaller indent to save horizontal space */
+            margin-top: 8px;
+            background-color: #fff;
+        }
+
+        summary {
+            font-weight: 600;
+            font-size: 1.05em;
+            padding: 12px 10px 12px 35px;
+            cursor: pointer;
+            position: relative;
+            list-style: none;
+            display: block;
+            /* Fixes text wrapping in narrow iframes */
+            white-space: normal; 
+            overflow-wrap: break-word;
+            user-select: none;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        /* Custom Arrow Icon */
+        summary::before {
+            content: "▶";
+            position: absolute;
+            left: 12px;
+            font-size: 0.8em;
+            transition: transform 0.2s;
+            color: #666;
+        }
+
+        details[open] > summary::before {
+            transform: rotate(90deg);
+        }
+
+        .accordion-content {
+            padding: 0 10px 10px 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .accordion-content p {
+            margin: 10px 0;
+            font-size: 0.95em;
+        }
+
+        /* Desktop specific adjustments */
+        @media (min-width: 600px) {
+            details details {
+                margin-left: 25px;
+            }
+            body {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>University of Hull - Academic Structure</h1>
+    
+    <div class="search-container">
+        <input type="text" class="search-box" placeholder="Search for a faculty, school, or course...">
+        <div class="results-counter"></div>
+    </div>
+    
+    <div id="accordion-container">
+        <!-- Faculty of Arts, Social Sciences and Education -->
+        <details>
+            <summary>Faculty of Arts, Social Sciences and Education</summary>
+            <div class="accordion-content">
+                <details>
+                    <summary>School of Arts and Humanities</summary>
+                    <div class="accordion-content">
+                        <details><summary>American Studies</summary><div class="accordion-content"><p>Details for the American Studies course area.</p></div></details>
+                        <details><summary>Creative Writing</summary><div class="accordion-content"><p>Details for the Creative Writing course area.</p></div></details>
+                        <details><summary>Drama</summary><div class="accordion-content"><p>Details for the Drama course area.</p></div></details>
+                        <details><summary>English</summary><div class="accordion-content"><p>Details for the English course area.</p></div></details>
+                        <details><summary>History</summary><div class="accordion-content"><p>Details for the History course area.</p></div></details>
+                        <details><summary>Music</summary><div class="accordion-content"><p>Details for the Music course area.</p></div></details>
+                        <details><summary>Screen</summary><div class="accordion-content"><p>Details for the Screen course area.</p></div></details>
+                    </div>
+                </details>
+                <!-- Other schools here... -->
+            </div>
+        </details>
+
+        <!-- Repeat for other faculties as in your original code -->
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.querySelector('.search-box');
+            const container = document.getElementById('accordion-container');
+            const resultsCounter = document.querySelector('.results-counter');
+            
+            const allDetails = Array.from(container.querySelectorAll('details'));
+            const topLevelDetails = Array.from(container.querySelectorAll(':scope > details'));
+
+            function handleSearch() {
+                const query = searchInput.value.trim().toLowerCase();
+
+                if (query.length === 0) {
+                    allDetails.forEach(d => { d.style.display = ''; d.open = false; });
+                    resultsCounter.textContent = '';
+                    return;
+                }
+
+                allDetails.forEach(d => { d.style.display = 'none'; d.open = false; });
+
+                const matches = allDetails.filter(details => {
+                    const text = details.querySelector('summary').textContent.toLowerCase();
+                    return text.includes(query);
+                });
+
+                matches.forEach(match => {
+                    match.style.display = '';
+                    // Show children
+                    match.querySelectorAll('details').forEach(c => c.style.display = '');
+                    // Show and open parents
+                    let parent = match.parentElement.closest('details');
+                    while (parent) {
+                        parent.style.display = '';
+                        parent.open = true;
+                        parent = parent.parentElement.closest('details');
+                    }
+                });
+
+                const visibleCount = topLevelDetails.filter(d => d.style.display !== 'none').length;
+                resultsCounter.textContent = visibleCount > 0 ? `Found in ${visibleCount} categories.` : 'No results found.';
+            }
+
+            searchInput.addEventListener('input', handleSearch);
+        });
+    </script>
+</body>
+</html>
